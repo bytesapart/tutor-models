@@ -1,0 +1,5 @@
+gemma-4-E2B-it.litertlm	2481831936	3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415	https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it.litertlm
+zonos3-mini-backbone-ptq-edit.gguf	663491840	7e23d261e2cef3cbbbaa33f43fbe683acb393a157ac672f2de04858aef21011f	https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/8843977b1f3340c2bd8d7082692809ad5189e33c/gguf/backbone-ptq-edit.gguf
+zonos3-mini-zac-keep2.gguf	452325440	834e5b70b88294afc3c702a478487e0664dcc6b574c16fc6167d72444aabeafd	https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/8843977b1f3340c2bd8d7082692809ad5189e33c/gguf/zac-keep2.gguf
+cohere-transcribe-2.0-nano-Q8_0.gguf	527797280	2afb16bce03e75f2c25aefc3dbc0eaba8734a98a6ddb3bba50147d6b6fcbcd89	https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/e964315c3683c5c767418452ccce0819f455ac11/cohere-transcribe-2.0-nano-Q8_0.gguf
+whisper-small-Q8_0.gguf	269751136	9b9c8811bbcc82a7766f0fb0925614bdacb0923b2cc630daeac17108b655b860	https://huggingface.co/handy-computer/whisper-small-gguf/resolve/4afdc7942ecf1997f359deae48a63506b062eac4/whisper-small-Q8_0.gguf

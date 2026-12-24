@@ -1,0 +1,65 @@
+name: Make a release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Name of the release, such as v1
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Fetch, check, cut and upload
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h . | tail -1
+          mkdir out
+          for f in sources.tsv LICENSE NOTICE-whisper-small.txt; do
+            gh api "repos/$GH_REPO/contents/$f?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw" > "$f"
+          done
+          while IFS=$'\t' read -r name size sha url; do
+            curl -fsSL --retry 5 --retry-all-errors -o "out/$name" "$url"
+            test "$(stat -c %s "out/$name")" = "$size"
+            echo "$sha  out/$name" | sha256sum -c -
+          done < sources.tsv
+          python3 - <<'PY'
+          import hashlib, json, os
+          LIMIT, PART = 2**31 - 1, 1_500_000_000
+          def sha(p):
+              h = hashlib.sha256()
+              with open(p, 'rb') as f:
+                  while b := f.read(1 << 22): h.update(b)
+              return h.hexdigest()
+          files = []
+          for line in open('sources.tsv'):
+              name, size, digest, url = line.rstrip('\n').split('\t'); size = int(size); p = 'out/' + name; parts = []
+              if size > LIMIT:
+                  whole = hashlib.sha256()
+                  with open(p, 'rb') as f:
+                      n = 0; left = size
+                      while left:
+                          n += 1; todo = min(PART, left); left -= todo; q = f'{p}.part{n}'
+                          with open(q, 'wb') as o:
+                              while todo:
+                                  b = f.read(min(1 << 22, todo)); o.write(b); whole.update(b); todo -= len(b)
+                          parts.append(dict(name=f'{name}.part{n}', size=os.path.getsize(q), sha256=sha(q)))
+                  assert whole.hexdigest() == digest
+                  os.remove(p)
+              else:
+                  parts.append(dict(name=name, size=size, sha256=digest))
+              files.append(dict(name=name, size=size, sha256=digest, source=url, parts=parts))
+          json.dump(dict(files=files), open('out/files.json', 'w'), indent=1)
+          PY
+          cat out/files.json
+          cp LICENSE NOTICE-whisper-small.txt out/
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Models $TAG" --notes "Sizes and SHA-256 are in files.json. Sources and licences are in the README."
+          gh release upload "$TAG" out/*
+          gh release edit "$TAG" --draft=false
