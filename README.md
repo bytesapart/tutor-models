@@ -1,6 +1,15 @@
 # tutor-models
 
-Copies of openly licensed models, for apps that run them on the phone. The files are under [Releases](../../releases). They are data; there is no program here.
+Data that a language app downloads: copies of openly licensed models that run on the phone, and recorded voices. The files are under [Releases](../../releases). There is no program here.
+
+| Release | What it holds |
+|---|---|
+| `v1` | The models below |
+| `voices-1` | Four recorded Spanish voices, see [Voices](#voices) |
+
+A release is never changed. New files get a new release.
+
+## Models
 
 | File | Model | Made by | Converted by | Licence |
 |---|---|---|---|---|
@@ -11,6 +20,15 @@ Copies of openly licensed models, for apps that run them on the phone. The files
 
 **Changes made here:** the ZONOS3-Mini files have a longer name, and the Gemma file is cut into two parts because GitHub takes files up to 2 GiB. The contents are the same, byte for byte. To join the parts: `cat gemma-4-E2B-it.litertlm.part1 gemma-4-E2B-it.litertlm.part2 > gemma-4-E2B-it.litertlm`.
 
-`files.json` in each release lists every file with its size and SHA-256. The exact sources are in [sources.tsv](sources.tsv); the [workflow](.github/workflows/release.yml) fetches them, checks them and makes the release.
+`files.json` in each release lists every file with its size and SHA-256. The exact sources of the models are in [sources.tsv](sources.tsv); the [workflow](.github/workflows/release.yml) fetches them, checks them and makes the release.
 
-The licence text is in [LICENSE](LICENSE), a notice that came with one of the models in [NOTICE-whisper-small.txt](NOTICE-whisper-small.txt). This repository is not connected with or endorsed by the makers of the models.
+The licence text of the models is in [LICENSE](LICENSE), a notice that came with one of the models in [NOTICE-whisper-small.txt](NOTICE-whisper-small.txt). This repository is not connected with or endorsed by the makers of the models.
+
+## Voices
+
+Carmen (Andalusia), Yoel (Havana), Itzel (Oaxaca) and Andrés (Bogotá) are computer voices, made with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS). They are not recordings of real people.
+
+- `voice-<name>.bin`: all recordings one after the other. MP3, mono, 24 kHz, 32 kbit/s.
+- `voice-<name>.json`: where each recording is and when its words begin, `id: [offset, bytes, length, start of word 1, …]`. Times are in hundredths of a second; a negative number is a pause around that moment. The ids are made from the app's own list of lines.
+
+The licence of the models does not cover the recordings. They are here for the app to download; no other use is licensed.
